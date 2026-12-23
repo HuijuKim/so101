@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Linux counterpart of so101.cmd
+here="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
+[ -x "$here/server/venv/bin/python" ] || { echo "먼저 ./install.sh 를 실행하십시오." >&2; exit 1; }
+exec "$here/server/venv/bin/python" "$here/so101.py" "$@"
